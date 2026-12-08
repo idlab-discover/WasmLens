@@ -3,3 +3,5 @@
 **/wit/deps/
 **/tmp
 **/input
+.tools/
+/NOTES.md

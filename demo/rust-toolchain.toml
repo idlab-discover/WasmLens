@@ -1,0 +1,5 @@
+[toolchain]
+# This release embeds WASI 0.2.9, which the bundled runtime supports.
+channel = "1.98.1"
+components = ["rustfmt"]
+targets = ["wasm32-wasip2"]

@@ -1,11 +1,11 @@
-2026-05-27T23:31:13.403953Z  INFO starting development session for project path="/tmp/tmp.k8zf2N4q6J"
-2026-05-27T23:31:13.421183Z  INFO HTTP server listening addr=0.0.0.0:8000 protocol="HTTP"
-2026-05-27T23:31:13.421233Z  INFO Starting WASI OTel tracing plugin
-2026-05-27T23:31:13.421647Z  INFO Starting WASI OTel plugin endpoint= protocol=
-2026-05-27T23:31:13.422104Z  INFO WASI OTel plugin started
-2026-05-27T23:31:13.422201Z  INFO Host provides interfaces count=10 interfaces=["wasi:cli/stderr,terminal-stdin,stdin,terminal-input,environment,terminal-output,terminal-stderr,stdout,terminal-stdout,exit@0.2.0", "wasi:clocks/monotonic-clock,wall-clock@0.2.0", "wasi:clocks/monotonic-clock,wall-time@0.2.0", "wasi:filesystem/types,preopens@0.2.0", "wasi:http/outgoing-handler,incoming-handler,types@0.2.0", "wasi:io/error,poll,streams@0.2.0", "wasi:random/random@0.2.0", "wasi:random/insecure-seed,insecure,random@0.2.0", "wasi:sockets/tcp-create-socket,instance-network,ip-name-lookup,tcp,udp,udp-create-socket,network@0.2.0", "wasmcloud:messaging/handler@0.2.0"]
-2026-05-27T23:31:13.422219Z  INFO development session started, building and deploying component...
-2026-05-27T23:31:13.422286Z  INFO perform_component_build{command="true"}: building component path="/tmp/tmp.k8zf2N4q6J"
-2026-05-27T23:31:13.422304Z  INFO perform_component_build{command="true"}: executing build command command="true" component_path="/home/ewout/ugent/thesis/projects/nebula/demo/bin/nebulift-auto-instrumented-rnd-1_0.wasm"
-2026-05-27T23:31:13.806750Z  INFO reload_component{workload_id=None}:workload_start{workload.id="7b763c41-1810-4215-aa05-c19b02d1899a" workload.name="dev" workload.namespace="default"}:resolve_workload{workload.id="7b763c41-1810-4215-aa05-c19b02d1899a" workload.name="dev" workload.namespace="default"}:bind_plugins:plugin_on_workload_item_bind{plugin_id="wasi-otel"}: WASI OTel tracing interfaces bound to workload item component_id="2e36561a-271b-4278-87aa-1941c49042f2" component_name=wash-dev-component
-2026-05-27T23:31:13.806894Z  INFO listening for HTTP requests address=http://0.0.0.0:8000
+2026-12-08T13:02:04.444504Z  INFO starting development session for project path="/tmp/tmp.JtWn67C7gB"
+2026-12-08T13:02:04.477422Z  INFO HTTP server listening addr=0.0.0.0:8000 protocol="HTTP"
+2026-12-08T13:02:04.477523Z  INFO Starting WASI OTel tracing plugin
+2026-12-08T13:02:04.478007Z  INFO Starting WASI OTel plugin endpoint= protocol=
+2026-12-08T13:02:04.478466Z  INFO WASI OTel plugin started
+2026-12-08T13:02:04.478567Z  INFO Host provides interfaces count=10 interfaces=["wasi:cli/environment,stdout,stdin,terminal-stderr,terminal-stdout,terminal-output,stderr,terminal-input,exit,terminal-stdin@0.2.0", "wasi:clocks/wall-clock,monotonic-clock@0.2.0", "wasi:clocks/monotonic-clock,wall-time@0.2.0", "wasi:filesystem/preopens,types@0.2.0", "wasi:http/outgoing-handler,incoming-handler,types@0.2.0", "wasi:io/poll,error,streams@0.2.0", "wasi:random/random@0.2.0", "wasi:random/insecure,insecure-seed,random@0.2.0", "wasi:sockets/ip-name-lookup,network,tcp-create-socket,instance-network,udp-create-socket,tcp,udp@0.2.0", "wasmcloud:messaging/handler@0.2.0"]
+2026-12-08T13:02:04.478600Z  INFO development session started, building and deploying component...
+2026-12-08T13:02:04.478727Z  INFO perform_component_build{command="true"}: building component path="/tmp/tmp.JtWn67C7gB"
+2026-12-08T13:02:04.478754Z  INFO perform_component_build{command="true"}: executing build command command="true" component_path="/home/ewout/Imec/Projects/WasmLens/demo/bin/nebulift-auto-instrumented-rnd-1_0.wasm"
+2026-12-08T13:02:04.960265Z  INFO reload_component{workload_id=None}:workload_start{workload.id="8298f36c-7f44-4aba-bc32-a429e34b8bec" workload.name="dev" workload.namespace="default"}:resolve_workload{workload.id="8298f36c-7f44-4aba-bc32-a429e34b8bec" workload.name="dev" workload.namespace="default"}:bind_plugins:plugin_on_workload_item_bind{plugin_id="wasi-otel"}: WASI OTel tracing interfaces bound to workload item component_id="add896ae-8785-4052-b52d-9e8c0660a0f7" component_name=wash-dev-component
+2026-12-08T13:02:04.960524Z  INFO listening for HTTP requests address=http://0.0.0.0:8000

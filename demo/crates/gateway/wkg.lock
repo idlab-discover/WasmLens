@@ -21,6 +21,15 @@ version = "0.2.10"
 digest = "sha256:480d578a1afdce11e4784c087134990b88dae9833af8b75dd3cf7f5d9a6d6ee2"
 
 [[packages]]
+name = "wasi:io"
+registry = "wasi.dev"
+
+[[packages.versions]]
+requirement = "=0.2.10"
+version = "0.2.10"
+digest = "sha256:c3fd3ac8f133431c6b8ee903303d43c86f72835045b55490493d0c17dd8b6dff"
+
+[[packages]]
 name = "wasi:otel"
 registry = "ewoutv"
 

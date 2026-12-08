@@ -7,6 +7,9 @@ DRIVER_RND_SUFFIXES := 1_0 1_2 1_3 1_4 1_5 1_6
 FEATURES     ?= --features wasi-otel-framework/traces
 RUSTFLAGS    ?=
 OUTPUT       ?= $(TARGET_DIR)/nebulift.wasm
+WKG          ?= $(if $(wildcard ../.tools/bin/wkg),$(abspath ../.tools/bin/wkg),wkg)
+WAC          ?= $(if $(wildcard ../.tools/bin/wac),$(abspath ../.tools/bin/wac),wac)
+WKG_CONFIG   ?= $(abspath ../wkg-registries.toml)
 
 .PHONY: all build build-instrumented build-uninstrumented build-driver-variants compose-driver-variants fetch compose artifacts clean
 
@@ -15,7 +18,7 @@ all: fetch build compose
 # --features wasi-otel-framework/traces
 
 build:
-	RUSTFLAGS="$(RUSTFLAGS)" cargo build --release $(FEATURES) --target wasm32-wasip2
+	RUSTFLAGS="$(RUSTFLAGS)" cargo build --release --locked $(FEATURES) --target wasm32-wasip2
 
 build-instrumented:
 	$(MAKE) --no-print-directory build FEATURES="--features wasi-otel-framework/traces"
@@ -43,21 +46,20 @@ compose-driver-variants:
 	@mkdir -p $(BIN_DIR)
 	@for suffix in $(DRIVER_RND_SUFFIXES); do \
 		echo "Composing variant $$suffix ($(COMPOSED_VARIANT_PREFIX))..."; \
-		wac compose $(COMPOSITION) \
+		$(WAC) compose $(COMPOSITION) \
 			$(foreach m,$(NON_DRIVER_MEMBERS),--dep nebula:$(m)=$(TARGET_DIR)/$(m).wasm) \
 			--dep nebula:driver="$(BIN_DIR)/$(DRIVER_VARIANT_PREFIX)-rnd-$$suffix.wasm" \
 			-o "$(BIN_DIR)/$(COMPOSED_VARIANT_PREFIX)-rnd-$$suffix.wasm"; \
 	done
 
 fetch:
-	@$(foreach m,$(MEMBERS) otel http, \
-		echo "Fetching WIT for $(m)..."; \
-		cd crates/$(m) && wkg wit fetch; \
-		cd ../..; \
-	)
+	@set -e; for member in $(MEMBERS) otel http; do \
+		echo "Fetching WIT for $$member..."; \
+		(cd "crates/$$member" && "$(WKG)" fetch --type wasm --config "$(WKG_CONFIG)"); \
+	done
 
 compose:
-	wac compose $(COMPOSITION) \
+	$(WAC) compose $(COMPOSITION) \
 		$(foreach m,$(MEMBERS), \
 			--dep nebula:$(m)=$(TARGET_DIR)/$(m).wasm \
 		) \

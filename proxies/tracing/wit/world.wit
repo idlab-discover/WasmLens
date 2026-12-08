@@ -1,12 +1,13 @@
 package nebula:tracing;
 
 world tracing {
-    // Goofy workaround which I don't understand, pain
-    include wasi:clocks/imports@0.2.10;
-    include wasi:io/imports@0.2.10;
+    import wasi:clocks/monotonic-clock@0.2.10;
+    import wasi:clocks/wall-clock@0.2.10;
+    import wasi:io/poll@0.2.10;
+    import wasi:io/error@0.2.10;
+    import wasi:io/streams@0.2.10;
 
     import wasi:random/random@0.2.10;
-    import wasi:clocks/wall-clock@0.2.0;
     import wasi:otel/tracing@0.2.0-rc.3;
 
     export splicer:tier1/before@0.3.0;

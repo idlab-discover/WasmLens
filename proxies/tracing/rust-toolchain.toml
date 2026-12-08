@@ -1,0 +1,5 @@
+[toolchain]
+# Keep the proxy's standard-library WASI imports compatible with the runtime.
+channel = "1.98.1"
+components = ["rustfmt"]
+targets = ["wasm32-wasip2"]

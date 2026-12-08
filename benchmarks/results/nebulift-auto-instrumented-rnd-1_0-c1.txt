@@ -1,13 +1,1 @@
-Running 10s test @ http://localhost:8000
-  1 threads and 1 connections
-  Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency   486.01us  177.30us   2.37ms   89.79%
-    Req/Sec     2.03k   486.86     2.43k    83.17%
-  Latency Distribution
-     50%  427.00us
-     75%  480.00us
-     90%  676.00us
-     99%    1.15ms
-  20411 requests in 10.10s, 7.73MB read
-Requests/sec:   2020.89
-Transfer/sec:    783.49KB
+taskset: failed to set pid 1447945's affinity: Invalid argument

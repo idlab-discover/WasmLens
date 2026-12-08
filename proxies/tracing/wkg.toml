@@ -1,0 +1,5 @@
+# wkg 0.16.3 cannot decode the async tier1 registry artifact. Resolve its
+# source WIT from the pinned Splicer checkout instead.
+[overrides]
+"splicer:tier1" = { path = "../../deps/splicer/wit/tier1" }
+"splicer:common" = { path = "../../deps/splicer/wit/common" }
